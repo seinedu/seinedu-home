@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEIN VOCA 발음 듣기</title>
+<meta name="claude:search" content="A phone page for a vocabulary workbook that reads each day's English words and example sentences aloud. Students scan a QR code in their book, see that day's words with Korean meanings, and tap to hear each word or play the whole day. It looks like a clean flashcard list with a teal header and large play buttons.">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, child-friendly study tool
+   IDEA the workbook's DAY header continued on a phone
+   PICTURE the day's word cards with big play buttons
+   COLOUR teal from the book, white, warm yellow accent
+   TYPE Andika for English, Gowun Dodum for Korean */
+:root{color-scheme:light dark;--bg:light-dark(#F4F8F8,#0E1A1C);--card:light-dark(#fff,#16262A);--ink:light-dark(#1E2A33,#E8F0F1);--sub:light-dark(#5B6A75,#9FB2B6);--acc:#1F6F78;--acc2:light-dark(#E8F3F2,#183538);--y:#F2C14E}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Gowun Dodum',sans-serif;overflow-x:clip}
+.en{font-family:Andika,sans-serif}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--acc);color:#fff;padding:18px 18px 22px}
+.top .row{display:flex;align-items:center;gap:14px;max-width:640px;margin:0 auto}
+.day{background:#fff;color:var(--acc);border-radius:14px;width:64px;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.day span{font:700 11px Andika;letter-spacing:.5px}.day b{font:700 28px/1 Andika}
+.ttl small{display:block;font:700 13px Andika;opacity:.85}
+.ttl h1{margin:2px 0 0;font-size:24px;line-height:1.15}
+.ctl{max-width:640px;margin:14px auto 0;display:flex;gap:8px;flex-wrap:wrap}
+.all{background:var(--y);color:#3A2C00;border-radius:999px;padding:12px 20px;font-weight:700;min-height:48px;flex:1 1 180px}
+.sp{background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:12px 16px;min-height:48px}
+.sp[aria-pressed=true]{background:#fff;color:var(--acc);font-weight:700}
+</style>
+<header class="top">
+ <div class="row"><div class="day"><span>DAY</span><b id="dn">01</b></div>
+ <div class="ttl"><small id="bk">SEED 1 · 초등</small><h1>오늘의 발음 듣기</h1></div></div>
+ <div class="ctl"><button class="all" id="all">▶ 전체 듣기</button>
+ <button class="sp" data-r="0.9" aria-pressed="true">보통</button><button class="sp" data-r="0.65" aria-pressed="false">천천히</button></div>
+</header>
+<style>
+main{max-width:640px;margin:0 auto;padding:16px 14px 30px}
+.card{background:var(--card);border-radius:16px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:0 1px 0 rgba(0,0,0,.06),0 6px 18px -12px rgba(0,40,50,.35)}
+.card.on{outline:3px solid var(--y)}
+.w{display:flex;align-items:center;gap:12px}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc2);color:var(--acc);font:700 13px Andika;display:flex;align-items:center;justify-content:center}
+.wt{flex:1}
+.wt b{display:block;font:700 30px/1.1 Andika}
+.wt span{color:var(--sub);font-size:15px}
+.pl{flex:none;width:52px;height:52px;border-radius:50%;background:var(--acc);color:#fff;font-size:20px}
+.ex{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--acc2)}
+.ex p{margin:0;flex:1}.ex .e{font:16px/1.4 Andika}.ex .k{display:block;color:var(--sub);font-size:13px}
+.pl2{flex:none;width:44px;height:44px;border-radius:50%;background:var(--card);color:var(--acc);font-size:15px;border:1.5px solid var(--acc)}
+.tip{color:var(--sub);font-size:13px;text-align:center;margin:18px 0 0}
+.days{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory}
+.days button{flex:none;scroll-snap-align:start;min-width:44px;height:44px;border-radius:12px;background:var(--card);color:var(--ink);font:700 14px Andika}
+.days button[aria-current=true]{background:var(--acc);color:#fff}
+.note{font-size:12px;color:var(--sub);margin:0 0 6px}
+.warn{background:#FFF3CD;color:#5C4400;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+<main>
+ <div class="days" id="days" aria-label="DAY 선택"></div>
+ <p class="warn" id="msg" hidden></p>
+ <div id="list"></div>
+ <p class="tip">🔊 단어를 누르면 2번, 예문은 1번 읽어 줘요.</p>
+</main>
+<script>
+{
+let D=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rate=0.9, cur=0, token=0;
+const q=new URLSearchParams(location.search); const h=parseInt((location.hash||'').replace(/\D/g,''));
+
+const syn=window.speechSynthesis;
+function voice(){const v=syn?syn.getVoices():[];return v.find(x=>/en-US/i.test(x.lang)&&/Samantha|Google US|Female|Aria|Jenny/i.test(x.name))||v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))}
+const msg=t=>{const m=document.getElementById('msg');m.textContent=t;m.hidden=!t};
+function say(t){return new Promise(r=>{if(!syn){msg('이 기기·브라우저는 음성 읽기를 지원하지 않아요.');return r()}
+ const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;
+ let done=false;const fin=()=>{if(!done){done=true;r()}};
+ u.onstart=()=>msg('');u.onend=fin;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')msg('소리를 낼 수 없어요 ('+e.error+'). 휴대폰 무음 모드를 끄고 다시 눌러 주세요.');fin()};
+ try{syn.resume();syn.speak(u)}catch(err){msg('소리를 낼 수 없어요.');fin()}
+ setTimeout(()=>{if(!done&&!syn.speaking&&!syn.pending)fin()},Math.max(4000,t.length*180))})}
+function stop(){if(syn&&(syn.speaking||syn.pending))syn.cancel()}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function mark(i){document.querySelectorAll('.card').forEach((c,j)=>c.classList.toggle('on',j===i));const c=document.querySelectorAll('.card')[i];if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})}
+async function word(i){const my=++token;stop();mark(i);const w=D.days[cur][i];await say(w.e);if(my!==token)return;await wait(350);await say(w.e)}
+async function sent(i){++token;stop();mark(i);await say(D.days[cur][i].x)}
+async function all(){const my=++token;stop();for(let i=0;i<D.days[cur].length;i++){if(my!==token)return;mark(i);const w=D.days[cur][i];await say(w.e);await wait(400);if(my!==token)return;await say(w.e);await wait(500);if(my!==token)return;await say(w.x);await wait(800)}mark(-1)}
+function render(){
+ document.getElementById('dn').textContent=String(cur+1).padStart(2,'0');
+ document.getElementById('bk').textContent=D.t+' · '+D.band;
+ document.getElementById('days').innerHTML=D.days.map((_,i)=>`<button data-d="${i}" aria-current="${i===cur}">${i+1}</button>`).join('');
+ document.getElementById('list').innerHTML=D.days[cur].map((w,i)=>`<div class="card"><div class="w"><span class="num">${i+1}</span><div class="wt"><b>${esc(w.e)}</b><span>${esc(w.k)}</span></div><button class="pl" data-w="${i}" aria-label="${esc(w.e)} 발음 듣기">▶</button></div><div class="ex"><p><span class="e">${esc(w.x)}</span><span class="k">${esc(w.t)}</span></p><button class="pl2" data-s="${i}" aria-label="예문 듣기">▶</button></div></div>`).join('');
+ const b=document.querySelector(`.days button[data-d="${cur}"]`);if(b)b.scrollIntoView({inline:'center',block:'nearest'});
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.w!==undefined)word(+t.dataset.w);
+ else if(t.dataset.s!==undefined)sent(+t.dataset.s);
+ else if(t.dataset.d!==undefined){++token;stop();cur=+t.dataset.d;render();window.scrollTo({top:0})}
+ else if(t.id==='all')all();
+ else if(t.dataset.r){rate=+t.dataset.r;document.querySelectorAll('.sp').forEach(x=>x.setAttribute('aria-pressed',x===t))}
+});
+if(syn){syn.getVoices();if(syn.onvoiceschanged!==undefined)syn.onvoiceschanged=()=>syn.getVoices()}
+const b=(q.get('b')||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+if(!b){document.getElementById('list').innerHTML='<p class="warn">책에 있는 QR을 찍어 주세요.</p>'}
+else fetch('data/'+b+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;cur=Math.min(D.days.length,Math.max(1,parseInt(q.get('d'))||1))-1;render()}).catch(()=>{document.getElementById('list').innerHTML='<p class="warn">단어를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</p>'});
+}
+</script>
+</body></html>
