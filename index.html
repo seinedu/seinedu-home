@@ -299,6 +299,19 @@ footer{text-align:center;font-size:15px;color:var(--gray);padding:28px 0 12px}
       <p>지난 학년 학습 구멍 메우기 · 주 3회 × 3주<br>영어 특강 3개 · 수학 특강 3개 · 필사 챌린지</p>
       <a class="event-go" href="https://docs.google.com/forms/d/e/1FAIpQLSdSOgoY831LLl0LnIZvWYlLaS-mjjkJwdq_yXe0gQtLEPAPAA/viewform" target="_blank" rel="noopener">특강 신청하기 →</a>
     </div>
+    <!-- 크리스마스 과자집 만들기 (12/24까지 노출, 12/25부터 자동으로 숨김) -->
+    <div class="event-card" id="xmas-event" style="margin-top:16px">
+      <span class="event-badge">초등 · 무료</span>
+      <h3>크리스마스이브 과자집 만들기 🍪</h3>
+      <p>12월 24일(목) · 3시부 / 4시부 중 선택<br>재원생이 아니어도 참여할 수 있어요. 재료는 학원에서 준비합니다.</p>
+      <a class="event-go" href="https://forms.gle/RurZDHmMqSfe8C2K7" target="_blank" rel="noopener">과자집 만들기 신청하기 →</a>
+    </div>
+    <script>
+      (function(){
+        var end = new Date('2026-12-25T00:00:00+09:00');
+        if (new Date() >= end) { var el = document.getElementById('xmas-event'); if (el) el.remove(); }
+      })();
+    </script>
   </div>
 </section>
 
