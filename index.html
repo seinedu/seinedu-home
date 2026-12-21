@@ -248,6 +248,24 @@ footer{text-align:center;font-size:15px;color:var(--gray);padding:28px 0 12px}
 .topnav{position:relative}
 .topnav:after{content:"";position:absolute;right:0;top:0;bottom:0;width:28px;background:linear-gradient(to right,rgba(255,255,255,0),#fff);pointer-events:none}
 .topnav a.on{color:#fff;background:var(--pink)}
+
+/* 세인 소식 · 세인 일상 */
+.feed{padding:30px 0 6px}
+.feed-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.feed-head h2{font-size:23px;font-weight:900;letter-spacing:-.5px}
+.feed-head a{font-size:15px;font-weight:700;color:var(--pink)}
+.feed-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;padding:2px 20px 14px;max-width:560px;margin:0 auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.feed-row::-webkit-scrollbar{display:none}
+.feed-card{flex:0 0 62%;scroll-snap-align:start;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.08);border:1px solid var(--line)}
+.feed-card .ph{position:relative;aspect-ratio:4/5;background:var(--baby) center/cover no-repeat}
+.feed-card .kd{position:absolute;left:10px;top:10px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.feed-card .new{position:absolute;right:10px;top:10px;background:#fff;color:var(--pink);font-size:12px;font-weight:900;padding:3px 9px;border-radius:999px}
+.feed-card .tx{padding:12px 14px 14px}
+.feed-card .dt{font-size:13px;color:var(--gray);font-weight:700}
+.feed-card .tt{font-size:16.5px;font-weight:900;line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.daily{padding:22px 0 4px}
+.daily-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.daily-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
 </style>
 </head>
 <body>
@@ -290,6 +308,30 @@ footer{text-align:center;font-size:15px;color:var(--gray);padding:28px 0 12px}
     </div>
   </div>
 </div>
+
+
+<!-- 세인 소식 (공지사항 최신 글이 자동으로 뜸) -->
+<section class="feed">
+  <div class="wrap">
+    <div class="feed-head"><h2>세인 소식</h2><a href="#notice">전체 보기 →</a></div>
+  </div>
+  <div class="feed-row" id="feedRow"></div>
+</section>
+
+<!-- 세인 일상 -->
+<section class="daily">
+  <div class="wrap">
+    <div class="feed-head"><h2>세인 일상</h2></div>
+    <div class="daily-grid">
+      <img loading="lazy" src="img/ev-cook.jpg" alt="초등영어 쿠킹데이" onclick="zoom(this.src)">
+      <img loading="lazy" src="img/en-lib1.jpg" alt="영어 원서 도서관" onclick="zoom(this.src)">
+      <img loading="lazy" src="img/ev-cake.jpg" alt="크리스마스 케이크 만들기" onclick="zoom(this.src)">
+      <img loading="lazy" src="img/en-ph1.jpg" alt="초등 영어 수업" onclick="zoom(this.src)">
+      <img loading="lazy" src="img/en-lib2.jpg" alt="세인 라이브러리" onclick="zoom(this.src)">
+      <img loading="lazy" src="img/ev-team.jpg" alt="세인 영어수학 친구들" onclick="zoom(this.src)">
+    </div>
+  </div>
+</section>
 
 <!-- 겨울방학 특강 신청 배너 -->
 <section class="event">
@@ -435,21 +477,21 @@ footer{text-align:center;font-size:15px;color:var(--gray);padding:28px 0 12px}
 <div class="page" id="v-notice">
   <div class="page-head"><div class="wrap"><a class="back" href="#top">← 홈</a><h1>공지사항</h1></div></div>
   <div class="page-body"><div class="wrap">
-<article class="notice">
+<article class="notice" id="n-20261222" data-thumb="img/winter-reel-thumb.jpg" data-kind="영상">
   <div class="notice-date">2026.12.22</div>
   <h2 class="notice-title">본 수업은 선행, 특강은 빈틈 채우기</h2>
   <video class="notice-video" src="img/winter-reel.mp4" poster="img/winter-reel-thumb.jpg" controls playsinline preload="none"></video>
   <p class="notice-text">방학 동안 선행만 하면 될까요?<br><br>지난 학기에 놓친 부분은<br>다음 학기에도 그대로 따라옵니다.<br><br>그래서 세인 영어수학은<br>본 수업에서는 선행을 하고,<br>방학 특강에서는 지난 학기 빈틈을 채웁니다.<br><br>✔ 특강 전, 신청한 학생 모두 진단 테스트<br>✔ 결과를 보고 아이마다 약한 단원 확인<br>✔ 그 단원만 다시 짚는 맞춤 문제집 (개념 → 개념 테스트 → 관련 문제)<br><br>이번 겨울방학<br>영어 '문법 약점 클리닉'과<br>수학 '구멍 찾기 진단 클리닉'은<br>정원이 마감되었습니다.<br>다음 특강과 상담은 미리 신청해 주세요.<br><br>우리 아이는 지난 학기 어디가 약했을까요?</p>
   <a class="notice-btn" href="tel:0553140907">상담 신청 · 314-0907 →</a>
 </article>
-<article class="notice">
+<article class="notice" id="n-20261125" data-thumb="img/notice-winter-1.jpg?v=2">
   <div class="notice-date">2026.11.25</div>
   <h2 class="notice-title">겨울방학 특강 신청 안내</h2>
   <p class="notice-text">이번 겨울방학, 본 수업에서는 다음 학기 예습을, 특강에서는 지난 학기에 놓친 부분을 채웁니다. 특강은 주 3회 × 3주(총 9회) 진행되며, 필사 챌린지도 함께 신청받습니다. 수업 시간은 영어·수학 특강 오후 1시~4시(반별 1시간), 필사 챌린지 월·수·금 12시~1시입니다.</p>
   <a class="notice-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdSOgoY831LLl0LnIZvWYlLaS-mjjkJwdq_yXe0gQtLEPAPAA/viewform" target="_blank" rel="noopener">특강 신청하기 →</a>
   <div class="notice-imgs"><img loading="lazy" src="img/notice-winter-1.jpg?v=2" alt="겨울방학 특강 안내 포스터" onclick="zoom(this.src)"><div class="sep">●</div><img loading="lazy" src="img/notice-winter-2.jpg?v=2" alt="겨울방학 필사 챌린지 안내 포스터" onclick="zoom(this.src)"></div>
 </article>
-<article class="notice">
+<article class="notice" id="n-20261122" data-thumb="img/notice-2027open-1.jpg">
   <div class="notice-date">2026.11.22</div>
   <h2 class="notice-title">2027 새학기 오픈반 안내</h2>
   <p class="notice-text">12월 7일(월)부터 2027 새학기 반이 개강합니다. 레벨테스트 상담은 아래 버튼으로 예약해주세요.</p>
@@ -653,6 +695,25 @@ window.addEventListener('hashchange',function(){
   var h=location.hash.replace('#','');
   if(window.goatcounter&&window.goatcounter.count&&h){window.goatcounter.count({path:'/'+h,title:document.title})}
 });
+</script>
+
+<script>
+(function(){
+  var row=document.getElementById('feedRow'); if(!row) return;
+  var arts=[].slice.call(document.querySelectorAll('#v-notice article.notice')).slice(0,4);
+  var now=new Date();
+  arts.forEach(function(a){
+    var d=(a.querySelector('.notice-date')||{}).textContent||'';
+    var t=(a.querySelector('.notice-title')||{}).textContent||'';
+    var img=a.getAttribute('data-thumb')||((a.querySelector('img')||{}).getAttribute?a.querySelector('img').getAttribute('src'):'');
+    var kind=a.getAttribute('data-kind')||'공지';
+    var p=d.split('.'), isNew=p.length===3 && (now-new Date(p[0],p[1]-1,p[2]))<7*864e5;
+    var c=document.createElement('a'); c.className='feed-card'; c.href='#notice';
+    c.innerHTML='<div class="ph" style="background-image:url(\''+img+'\')"><span class="kd">'+kind+'</span>'+(isNew?'<span class="new">NEW</span>':'')+'</div><div class="tx"><div class="dt">'+d+'</div><div class="tt">'+t+'</div></div>';
+    c.addEventListener('click',function(){var id=a.id;setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})},80)});
+    row.appendChild(c);
+  });
+})();
 </script>
 </body>
 </html>
