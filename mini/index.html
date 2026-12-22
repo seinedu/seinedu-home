@@ -66,6 +66,7 @@ async function run(a,b){const my=++token;stop();for(let i=a;i<b;i++){if(my!==tok
 function card(x,n){return `<button class="c" data-i="${items.push(x)-1}"><span class="n">${n}</span><span class="t"><b lang="en">${esc(x.e)}</b><i>${esc(x.k)}</i></span><span class="p" aria-hidden="true">▶</span></button>`}
 function render(){
  items=[];let h='';
+ if(!D.dialogs.length){document.querySelector('.tabs [data-t=d]').hidden=true;if(tab==='d')tab='r'}
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
  if(tab==='w'){for(const g of D.words){const s=items.length;h+=`<div class="h"><span>WORDS</span>${esc(g.t)}<button data-a="${s}" data-b="${s+g.w.length}">▶ 이 부분</button></div>`;g.w.forEach((w,i)=>h+=card(w,i+1))}}
  if(tab==='d'){for(const g of D.dialogs){const s=items.length;h+=`<div class="h">${esc(g.t)}<button data-a="${s}" data-b="${s+g.l.length}">▶ 이 대화</button></div>`;g.l.forEach(l=>h+=card(l,l.s||'·'))}}
